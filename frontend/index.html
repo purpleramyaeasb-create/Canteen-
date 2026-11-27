@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SRM Good Foods - College Canteen App</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="header" style="position: relative;">
+        <!-- DYNAMIC USER PROFILE BADGE -->
+        <div id="userProfile" style="position: absolute; top: 20px; right: 20px; display: flex; gap: 10px; background: rgba(0,0,0,0.2); padding: 8px 16px; border-radius: 20px; color: white; font-weight: bold; font-size: 0.9rem; align-items: center; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+            <span id="welcomeText">Authenticating...</span>
+            <a href="login.html" onclick="localStorage.clear()" style="margin-left: 10px; color: #ffcccc; font-size: 0.75rem; text-decoration: none; border: 1px solid #ffcccc; padding: 3px 8px; border-radius: 10px;">Logout</a>
+        </div>
+        
+        <h1>SRM Good Foods 🍔</h1>
+        <p>Order fresh canteen food & get smart AI support</p>
+    </div>
+
+    <div class="container">
+        <!-- Menu Section -->
+        <div class="menu-section">
+            <h2>Today's Menu</h2>
+            <div id="menu-grid" class="menu-grid">
+                <!-- Dynamically populated via JS -->
+            </div>
+        </div>
+
+        <!-- Cart Section -->
+        <div class="cart-section">
+            <h2>Your Order</h2>
+            <div id="cart-items" class="cart-items">
+                <!-- Dynamically populated via JS -->
+            </div>
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="total-price">₹0</span>
+            </div>
+            <button id="pay-btn" class="pay-btn" disabled style="background:#e23744;">
+                Proceed to Checkout
+            </button>
+        </div>
+    </div>
+
+    <!-- Swiggy-Style Checkout Modal -->
+    <div id="checkout-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-modal" id="close-checkout">&times;</span>
+            <div style="text-align:center; margin-bottom:15px;">
+                <h2 style="margin:0; color:#333;">Secure Checkout</h2>
+                <div style="font-size: 12px; color:#888; margin-top:8px; font-weight:800; letter-spacing: 1px;">POWERED BY <span style="color:#0258ff;">RAZORPAY</span></div>
+            </div>
+
+            <!-- Order Type Selection -->
+            <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+                <button id="btn-dine-in" class="order-type-btn" style="flex:1; padding:10px; border:2px solid #e23744; border-radius:8px; background:#fff0f0; color:#e23744; font-weight:bold; cursor:pointer; font-size:1rem;">🍽️ Dine In</button>
+                <button id="btn-takeaway" class="order-type-btn" style="flex:1; padding:10px; border:2px solid #ddd; border-radius:8px; background:#fff; color:#555; font-weight:bold; cursor:pointer; font-size:1rem;">🛍️ Takeaway</button>
+            </div>
+
+            <div id="table-number-container" style="background:#fef5e7; padding:15px; border-radius:10px; margin-bottom: 20px; border:1px solid #f8c471;">
+                <label style="font-weight:bold; color:#d68910; display:block; margin-bottom:5px;">📍 Delivery Location</label>
+                <input type="number" id="checkout-table-no" placeholder="Enter Canteen Table No (e.g. 15)" style="width:100%; padding: 12px; border:1px solid #f8c471; border-radius:8px; box-sizing:border-box; font-size:1.1rem; font-weight:bold;">
+            </div>
+
+            <div class="payment-methods">
+                <button class="pay-method-btn active" data-target="pay-counter">Pay at Counter</button>
+                <button class="pay-method-btn" data-target="pay-online">Pay Online</button>
+            </div>
+
+            <!-- Pay at Counter -->
+            <div id="pay-counter" class="payment-section active">
+                <p style="color:#555; margin-bottom:15px; font-size:1.1rem;">Cash payment accepted upon kitchen delivery.</p>
+                <h3 style="margin-bottom:20px;">Amount: <strong style="color:var(--primary)">₹<span class="final-amt"></span></strong></h3>
+                <button class="confirm-btn" onclick="confirmOrder('counter')">Confirm Order</button>
+            </div>
+
+            <!-- Pay Online -->
+            <div id="pay-online" class="payment-section hidden">
+                <div class="online-tabs">
+                    <button class="tab-btn active" data-type="upi">UPI / QR</button>
+                    <button class="tab-btn" data-type="card">Card</button>
+                    <button class="tab-btn" data-type="net">Net Banking</button>
+                </div>
+
+                <div id="tab-upi" class="tab-content active">
+                    <p style="font-weight:bold; margin-bottom:10px; font-size:1.2rem;">Scan to Pay: ₹<span class="final-amt"></span></p>
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=upi://pay?pa=9329391093@upi&pn=SRM%20Good%20Food%20Limited" alt="UPI QR" style="width:150px; border-radius:10px; margin: 10px 0;">
+                    <p style="margin:5px 0; font-size:13px; color:#888;">or Open Any UPI App</p>
+                    <button class="confirm-btn" onclick="confirmOrder('upi')" style="background:#1ba672; width:100%; margin-top:10px;">Pay ₹<span class="final-amt"></span> via UPI</button>
+                </div>
+
+                <div id="tab-card" class="tab-content hidden">
+                    <input type="text" placeholder="Card Number (e.g. 4111...)" style="width:100%; padding: 12px; margin-bottom: 12px; border:1px solid #ddd; border-radius:8px; box-sizing:border-box;" required>
+                    <div style="display:flex; gap:10px; margin-bottom: 12px;">
+                        <input type="text" placeholder="MM/YY" style="width:50%; padding: 12px; border:1px solid #ddd; border-radius:8px; box-sizing:border-box;" required>
+                        <input type="password" placeholder="CVV" style="width:50%; padding: 12px; border:1px solid #ddd; border-radius:8px; box-sizing:border-box;" required>
+                    </div>
+                    <button class="confirm-btn" onclick="confirmOrder('card')">Secure Pay ₹<span class="final-amt"></span></button>
+                </div>
+
+                <div id="tab-net" class="tab-content hidden">
+                    <select style="width:100%; padding: 12px; margin-bottom: 20px; border:1px solid #ddd; border-radius:8px; box-sizing:border-box;">
+                        <option>State Bank of India</option>
+                        <option>HDFC Bank</option>
+                        <option>ICICI Bank</option>
+                        <option>Axis Bank</option>
+                        <option>Indian Bank</option>
+                        <option>Kotak Mahindra</option>
+                    </select>
+                    <button class="confirm-btn" onclick="confirmOrder('net')">Proceed to Gateway</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Tracking Queue Modal -->
+    <div id="queue-modal" class="modal hidden" style="z-index: 2000;">
+        <div class="modal-content" style="text-align: center; max-width: 400px; padding: 40px 20px;">
+            <div style="font-size: 3rem; margin-bottom: 10px; animation: pulse 1.5s infinite;">⏳</div>
+            <h2 id="queue-status-text" style="color: #e23744; margin-bottom: 5px;">Order Preparing</h2>
+            <p style="color: #666; font-size: 1.1rem; margin-bottom: 20px;">Your food is being freshly prepared!</p>
+            
+            <div style="background: #f8f9fa; border-radius: 12px; padding: 20px; margin-bottom: 20px; border: 1px solid #e9ecef;">
+                <div style="font-size: 2.5rem; font-weight: 800; color: #333;" id="queue-number">--</div>
+                <div style="color: #888; font-size: 0.9rem; font-weight: bold; text-transform: uppercase; letter-spacing: 1px;">People Ahead of You</div>
+            </div>
+
+            <p id="queue-eta" style="color: #444; font-weight: bold; margin-bottom: 20px;">Estimated Time: <span style="color:#1ba672;">calculating...</span></p>
+
+            <button id="btn-close-queue" class="confirm-btn hidden" style="background:#1ba672;">Done</button>
+        </div>
+    </div>
+    <style>
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+    </style>
+
+    <!-- Chatbot Button -->
+    <button id="chat-fab" class="chat-fab">💬 App Support</button>
+
+    <!-- Chatbot Window -->
+    <div id="chat-window" class="chat-window hidden">
+        <div class="chat-header">
+            <div class="chat-title">
+                <strong>AI Support</strong>
+                <span class="algo-badge">🟢 Online</span>
+            </div>
+            <button id="close-chat" class="close-chat">✕</button>
+        </div>
+        <div id="chat-messages" class="chat-messages"></div>
+        <div id="chat-options" class="chat-options"></div>
+    </div>
+
+    <!-- SECURITY ENFORCEMENT & DYNAMIC UI -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const userName = localStorage.getItem('srmUserName');
+            
+            // If user did not login properly, kick them out to the login screen!
+            if(!userName) {
+                window.location.href = 'login.html';
+            } else {
+                // Personalize the UI like a real app
+                document.getElementById('welcomeText').innerText = "Hi, " + userName;
+            }
+        });
+    </script>
+    
+    <!-- EXTERNAL JS SCRIPTS -->
+    <script src="js/menuData.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/algorithm_decisionTree.js"></script>
+    <script src="js/chatbot.js"></script>
+</body>
+</html>

@@ -1,0 +1,377 @@
+:root {
+    --primary: #FF416C;
+    --secondary: #FF4B2B;
+    --bg: #f8f9fa;
+    --white: #ffffff;
+    --text: #333333;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 0;
+}
+
+.header {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: var(--white);
+    padding: 40px 20px;
+    text-align: center;
+    border-bottom-left-radius: 30px;
+    border-bottom-right-radius: 30px;
+    box-shadow: 0 4px 15px rgba(255, 65, 108, 0.3);
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 2.8rem;
+    letter-spacing: -1px;
+}
+
+.header p {
+    margin: 10px 0 0 0;
+    font-size: 1.1rem;
+    opacity: 0.9;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 2.5fr 1fr;
+    gap: 30px;
+}
+
+/* Menu */
+.menu-section h2 {
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 20px;
+}
+
+.menu-card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: flex;
+    flex-direction: column;
+}
+
+.menu-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+.menu-card img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 12px;
+}
+
+.menu-card h3 {
+    margin: 0 0 5px 0;
+    font-size: 1.2rem;
+}
+
+.menu-card .price {
+    font-weight: 800;
+    color: var(--primary);
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+}
+
+.controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #f0f0f0;
+    border-radius: 30px;
+    overflow: hidden;
+    margin-top: auto;
+}
+
+.controls button {
+    background: none;
+    border: none;
+    padding: 10px 20px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+    color: var(--text);
+    transition: background 0.2s;
+}
+
+.controls button:hover {
+    background: #e0e0e0;
+}
+
+.controls span {
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+/* Cart */
+.cart-section {
+    background: var(--white);
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    position: sticky;
+    top: 20px;
+    align-self: start;
+}
+
+.cart-section h2 {
+    margin-top: 0;
+    font-size: 1.6rem;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+}
+
+.cart-items {
+    min-height: 100px;
+    max-height: 350px;
+    overflow-y: auto;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.cart-item-name {
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.cart-item-price {
+    font-weight: bold;
+}
+
+.cart-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+    font-size: 1.4rem;
+    font-weight: 800;
+}
+
+.pay-btn {
+    background: #25D366; /* WhatsApp/UPI green */
+    color: white;
+    border: none;
+    width: 100%;
+    padding: 16px;
+    border-radius: 12px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin-top: 20px;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.1s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.pay-btn:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+}
+
+.pay-btn:hover:not(:disabled) {
+    background: #1da851;
+    transform: scale(1.02);
+}
+
+/* Chatbot UI */
+.chat-fab {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 16px 28px;
+    border-radius: 30px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(255, 65, 108, 0.4);
+    z-index: 1000;
+    transition: transform 0.2s;
+}
+
+.chat-fab:hover {
+    transform: scale(1.05);
+}
+
+.chat-window {
+    position: fixed;
+    bottom: 90px;
+    right: 30px;
+    width: 360px;
+    height: 520px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+    display: flex;
+    flex-direction: column;
+    z-index: 1000;
+    overflow: hidden;
+    transition: opacity 0.3s, transform 0.3s;
+}
+
+.chat-window.hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(30px);
+}
+
+.chat-header {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+    padding: 18px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.chat-title {
+    display: flex;
+    flex-direction: column;
+}
+
+.chat-title strong {
+    font-size: 1.1rem;
+}
+
+.algo-badge {
+    font-size: 0.7rem;
+    background: rgba(255,255,255,0.25);
+    padding: 3px 8px;
+    border-radius: 10px;
+    margin-top: 4px;
+    display: inline-block;
+    font-weight: 600;
+}
+
+.close-chat {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+.chat-messages {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: #f4f6f8;
+}
+
+.msg {
+    max-width: 85%;
+    padding: 12px 16px;
+    border-radius: 16px;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    animation: fadeIn 0.3s ease-out;
+    position: relative;
+}
+
+.bot-msg {
+    background: white;
+    color: #333;
+    align-self: flex-start;
+    border-bottom-left-radius: 4px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.user-msg {
+    background: var(--primary);
+    color: white;
+    align-self: flex-end;
+    border-bottom-right-radius: 4px;
+    box-shadow: 0 2px 8px rgba(255, 65, 108, 0.2);
+}
+
+.chat-options {
+    padding: 15px;
+    background: white;
+    border-top: 1px solid #eee;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.option-btn {
+    background: white;
+    border: 1px solid #ddd;
+    padding: 10px 14px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: #444;
+}
+
+.option-btn:hover {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Checkout Modal */
+.modal { position: fixed; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.6); z-index: 2000; display:flex; justify-content:center; align-items:center; opacity: 1; transition: opacity 0.3s; }
+.modal.hidden { opacity: 0; pointer-events: none; }
+.modal-content { background: white; padding: 25px; border-radius: 20px; width: 90%; max-width: 420px; position: relative; box-shadow: 0 20px 40px rgba(0,0,0,0.2); transform: translateY(0); transition: transform 0.3s;}
+.modal.hidden .modal-content { transform: translateY(30px); }
+.close-modal { position: absolute; top:15px; right:20px; font-size:28px; cursor:pointer; color:#888; transition: color 0.2s;}
+.close-modal:hover { color:#333; }
+.payment-methods { display:flex; gap:10px; margin-bottom: 20px; background:#f0f0f0; padding:5px; border-radius:10px;}
+.pay-method-btn { flex:1; padding: 12px; border:none; border-radius:8px; cursor:pointer; font-weight:600; background:transparent; transition: all 0.2s; color:#666;}
+.pay-method-btn.active { background: white; color: var(--primary); box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+.payment-section { text-align:center; animation: fadeIn 0.3s; }
+.payment-section.hidden { display:none; }
+.online-tabs { display:flex; gap:10px; margin-bottom: 20px; }
+.tab-btn { flex:1; padding: 10px 5px; cursor:pointer; border:1px solid #ddd; background:white; border-radius:8px; font-size: 0.9rem; font-weight:600; transition: all 0.2s; }
+.tab-btn.active { background:var(--primary); color:white; border-color:var(--primary); }
+.tab-content { display:none; animation: fadeIn 0.3s; }
+.tab-content.active { display:block; }
+.confirm-btn { background: #28a745; color: white; border: none; padding: 15px; width: 100%; border-radius: 12px; font-weight: bold; font-size: 1.1rem; cursor: pointer; margin-top:15px; transition: background 0.2s;}
+.confirm-btn:hover { background: #218838; }
+
+@media (max-width: 768px) {
+    .container { grid-template-columns: 1fr; }
+    .cart-section { position: relative; top: 0; }
+    .chat-window { bottom: 0; right: 0; width: 100%; height: 100%; border-radius: 0; }
+    .chat-fab { bottom: 20px; right: 20px; }
+}
