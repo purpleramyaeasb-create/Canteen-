@@ -1,6 +1,6 @@
 # SRM Good Foods 🔥
 
-A modern, scalable node backend and AI-powered frontend for SRM Ramapuram.
+A modern, scalable node backend and AI-powered frontend.
 
 ## Architecture
 - **MVC Pattern**: Models, Views, Controllers
